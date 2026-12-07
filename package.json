@@ -1,0 +1,25 @@
+{
+  "name": "the-daily-mystery",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "devvit playtest",
+    "login": "devvit login",
+    "test": "node --test tests/puzzle.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.4",
+    "@devvit/web": "0.15.4",
+    "@hono/node-server": "2.1.6",
+    "devvit": "0.15.4",
+    "hono": "4.13.17"
+  },
+  "devDependencies": {
+    "vite": "8.3.7"
+  }
+}

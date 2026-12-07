@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { neighbors, dailyPuzzle, inspect, solve, PUZZLES } from '../src/puzzle.mjs';
+test('adjacency excludes diagonals and wraps', () => { assert.deepEqual(neighbors(0,3), [3,1]); assert(!neighbors(0,3).includes(4)); assert(!neighbors(2,3).includes(3)); });
+test('all puzzles have multiple verified solutions', () => { for (const p of PUZZLES) { const solutions = solve(p); assert(solutions.length > 1, `${p.id}: ${solutions.length}`); console.log(`${p.id}: ${solutions.length} solutions`); } });
+test('invalid shape, blocked cell, and tile limits cannot win', () => { const p=PUZZLES[1]; assert.equal(inspect(p, []).win,false); const board=Array(9).fill(null); board[4]='house'; assert.equal(inspect(p,board).validShape,false); const extra=['house','house','house',null,null,null,null,null,null]; assert.equal(inspect(PUZZLES[0],extra).withinLimits,false); });
+test('each rule is enforced', () => { const p=PUZZLES[0]; const b=['house','house',null,'garden','well','garden',null,null,null]; const x=inspect(p,b); assert.equal(x.separated,false); assert.equal(x.win,false); const isolated=['house',null,null,null,'garden',null,null,'well','garden']; assert.equal(inspect(p,isolated).houses,false); const noWell=['house','garden',null,'house',null,null,'garden',null,'well']; assert.equal(inspect(p,noWell).gardens,false); });
+test('a solver result wins; incomplete board does not', () => { const p=PUZZLES[0], b=solve(p)[0]; assert.equal(inspect(p,b).win,true); b[b.indexOf('well')]=null; assert.equal(inspect(p,b).win,false); });
+test('UTC day changes exactly at midnight and cycles', () => { assert.equal(dailyPuzzle(new Date('2026-12-07T23:59:59.999Z')).date,'2026-12-07'); assert.equal(dailyPuzzle(new Date('2026-12-08T00:00:00Z')).number,2); assert.equal(dailyPuzzle(new Date('2026-12-11T00:00:00Z')).puzzle.id,PUZZLES[0].id); });
